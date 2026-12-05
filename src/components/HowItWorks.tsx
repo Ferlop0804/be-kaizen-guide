@@ -1,91 +1,38 @@
-import { Upload, Cpu, FileText, TrendingUp } from "lucide-react";
+import { Camera, ListOrdered, FileDown } from "lucide-react";
 
 const steps = [
-  {
-    step: "01",
-    icon: Upload,
-    title: "Graba con tu Smartphone",
-    description: "Captura el proceso de ensamblaje o manufactura directamente con tu teléfono móvil.",
-  },
-  {
-    step: "02",
-    icon: Cpu,
-    title: "Procesamiento IA",
-    description: "Nuestra IA analiza automáticamente el video identificando pasos, tiempos y movimientos.",
-  },
-  {
-    step: "03",
-    icon: FileText,
-    title: "Genera Reportes",
-    description: "Obtén estudios de tiempo y movimiento, análisis FMEA y reportes exportables.",
-  },
-  {
-    step: "04",
-    icon: TrendingUp,
-    title: "Optimiza Procesos",
-    description: "Implementa las sugerencias de mejora y mide el impacto en productividad.",
-  },
+  { step: "01", icon: Camera, title: "Filmá el puesto", description: "Con cualquier cámara, sin cronómetro." },
+  { step: "02", icon: ListOrdered, title: "Declarás los pasos", description: "Indicás cuántos pasos tiene el ciclo y el sistema detecta los ciclos y mide los tiempos." },
+  { step: "03", icon: FileDown, title: "Descargás los entregables", description: "WIS, estudio de tiempos, hoja combinada y Yamazumi." },
 ];
 
-const HowItWorks = () => {
-  return (
-    <section id="solutions" className="py-24 relative overflow-hidden">
-      <div className="container mx-auto px-6">
-        {/* Section header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-primary font-semibold text-sm uppercase tracking-wider">
-            Cómo Funciona
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold font-heading mt-4 mb-6">
-            De Video a Insights en{" "}
-            <span className="gradient-text">Minutos</span>
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Un proceso simple de 4 pasos para transformar cómo analizas y optimizas tus operaciones.
-          </p>
-        </div>
-
-        {/* Steps */}
-        <div className="relative">
-          {/* Connection line */}
-          <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent hidden lg:block" />
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {steps.map((item, index) => (
-              <div
-                key={item.step}
-                className="relative animate-fade-in"
-                style={{ animationDelay: `${index * 150}ms` }}
-              >
-                {/* Card */}
-                <div className="relative p-8 rounded-2xl bg-card border border-border hover:border-primary/50 transition-all duration-300 group">
-                  {/* Step number */}
-                  <div className="absolute -top-4 left-8">
-                    <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground text-sm font-bold">
-                      {item.step}
-                    </span>
-                  </div>
-
-                  {/* Icon */}
-                  <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-6 mt-4 group-hover:bg-primary/20 transition-colors">
-                    <item.icon className="w-8 h-8 text-primary" />
-                  </div>
-
-                  {/* Content */}
-                  <h3 className="text-xl font-semibold font-heading mb-3 text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+const HowItWorks = () => (
+  <section id="como-funciona" className="relative scroll-mt-20 overflow-hidden py-24">
+    <div className="container mx-auto px-6">
+      <div className="mx-auto mb-16 max-w-3xl text-center">
+        <span className="text-sm font-semibold uppercase tracking-wider text-primary">Cómo funciona</span>
+        <h2 className="mt-4 font-heading text-4xl font-bold md:text-5xl">
+          De la filmación a la WIS en <span className="gradient-text">tres pasos</span>
+        </h2>
       </div>
-    </section>
-  );
-};
+      <div className="grid gap-8 md:grid-cols-3">
+        {steps.map((item, index) => (
+          <div key={item.step} className="relative animate-fade-in" style={{ animationDelay: `${index * 150}ms` }}>
+            <div className="group relative h-full rounded-2xl border border-border bg-card p-8 transition-all duration-300 hover:border-primary/50">
+              <div className="absolute -top-4 left-8">
+                <span className="rounded-full bg-primary px-3 py-1 text-sm font-bold text-primary-foreground">{item.step}</span>
+              </div>
+              <div className="mb-6 mt-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 transition-colors group-hover:bg-primary/20">
+                <item.icon className="h-8 w-8 text-primary" />
+              </div>
+              <h3 className="mb-3 font-heading text-xl font-semibold text-foreground">{item.title}</h3>
+              <p className="leading-relaxed text-muted-foreground">{item.description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default HowItWorks;
