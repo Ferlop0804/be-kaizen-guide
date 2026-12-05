@@ -23,6 +23,7 @@ export type Database = {
           full_name: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           challenge?: string | null
           company: string
@@ -50,6 +51,7 @@ export type Database = {
           id: string
           message: string | null
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
