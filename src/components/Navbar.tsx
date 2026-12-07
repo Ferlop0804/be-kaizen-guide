@@ -3,19 +3,20 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo";
-import DemoRequestModal from "./DemoRequestModal";
+import WhatsAppButton from "./WhatsAppButton";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isResourcesOpen, setIsResourcesOpen] = useState(false);
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
 
   const navLinks = [
-        { label: "Soluciones", href: "/#solutions" },
-    { label: "Industrias", href: "/#industries" },
-    { label: "Nosotros", href: "/about" },
+    { label: "Cómo funciona", href: "/#como-funciona" },
+    { label: "Precios", href: "/#precios" },
+    { label: "Servicios", href: "/#servicios" },
+    { label: "Preguntas", href: "/#preguntas" },
+    { label: "Nosotros", href: "/#nosotros" },
   ];
 
   const platformItems = [
@@ -112,45 +113,10 @@ const Navbar = () => {
                 </a>
               ))}
               
-              <div className="relative" ref={dropdownRef}>
-                <button
-                  onClick={() => setIsResourcesOpen(!isResourcesOpen)}
-                  className={`nav-link flex items-center gap-1 ${
-                    resourcesDropdown.some(item => location.pathname === item.href) ? 'text-primary' : ''
-                  }`}
-                >
-                  Recursos
-                  <ChevronDown className={`w-4 h-4 transition-transform ${isResourcesOpen ? 'rotate-180' : ''}`} />
-                </button>
-                
-                {isResourcesOpen && (
-                  <div className="absolute top-full left-0 mt-2 w-48 rounded-lg bg-card border border-border shadow-lg py-2 z-50 animate-fade-in">
-                    {resourcesDropdown.map((item) => (
-                      <Link
-                        key={item.label}
-                        to={item.href}
-                        className={`block px-4 py-2 text-sm hover:bg-secondary transition-colors ${
-                          location.pathname === item.href 
-                            ? 'text-primary bg-secondary/50' 
-                            : 'text-muted-foreground hover:text-foreground'
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
             </div>
 
             <div className="hidden md:block">
-              <Button 
-                variant="hero" 
-                size="default"
-                onClick={() => setIsDemoModalOpen(true)}
-              >
-                Agenda Demo
-              </Button>
+              <WhatsAppButton variant="hero" size="default">Agendá una demo</WhatsAppButton>
             </div>
 
             <button
@@ -189,41 +155,13 @@ const Navbar = () => {
                   </a>
                 ))}
                 
-                <div className="border-t border-border/50 pt-4">
-                  <span className="text-sm text-muted-foreground uppercase tracking-wider">Recursos</span>
-                  <div className="flex flex-col gap-2 mt-2">
-                    {resourcesDropdown.map((item) => (
-                      <Link
-                        key={item.label}
-                        to={item.href}
-                        className={`nav-link py-2 pl-4 ${
-                          location.pathname === item.href ? 'text-primary' : ''
-                        }`}
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-                
-                <Button 
-                  variant="hero" 
-                  size="lg" 
-                  className="mt-2"
-                  onClick={() => {
-                    setIsOpen(false);
-                    setIsDemoModalOpen(true);
-                  }}
-                >
-                  Agenda Demo
-                </Button>
+                <WhatsAppButton variant="hero" size="lg" className="mt-2">Agendá una demo</WhatsAppButton>
               </div>
             </div>
           )}
         </div>
       </nav>
 
-      <DemoRequestModal open={isDemoModalOpen} onOpenChange={setIsDemoModalOpen} />
     </>
   );
 };

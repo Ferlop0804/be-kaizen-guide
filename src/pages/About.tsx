@@ -53,7 +53,7 @@ const About = () => {
                 <p className="text-muted-foreground leading-relaxed">
                   Democratizar el acceso a herramientas avanzadas de análisis de procesos. 
                   Permitimos que ingenieros industriales y equipos de operaciones transformen 
-                  video de smartphone en insights accionables — sin necesidad de infraestructura 
+                  video de cualquier cámara en insights accionables — sin necesidad de infraestructura 
                   compleja o consultorías prolongadas.
                 </p>
               </div>

@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Video, PersonStanding, ShieldAlert } from "lucide-react";
-import DemoRequestModal from "./DemoRequestModal";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 
 const modules = [
   { id: "kaizen-lab", icon: Video, name: "Kaizen Lab", available: true, description: "Análisis de video con IA · Estudio de tiempos automático · WIS · SWCT · Yamazumi · Comparativo antes/después de mejoras Kaizen", cta: "Agenda una demo" },
@@ -10,7 +9,6 @@ const modules = [
 ];
 
 const Modules = () => {
-  const [open, setOpen] = useState(false);
   return (
     <section id="modules" className="py-24 relative">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/5 to-transparent pointer-events-none" />
@@ -34,14 +32,13 @@ const Modules = () => {
               </div>
               <h3 className="text-2xl font-semibold font-heading mb-3 text-foreground">{m.name}</h3>
               <p className="text-muted-foreground leading-relaxed flex-1">{m.description}</p>
-              <Button variant={m.available ? "hero" : "outline"} className="mt-8 w-full" onClick={() => setOpen(true)}>
-                {m.cta}
+              <Button variant={m.available ? "hero" : "outline"} className="mt-8 w-full" asChild>
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{m.cta}</a>
               </Button>
             </div>
           ))}
         </div>
       </div>
-      <DemoRequestModal open={open} onOpenChange={setOpen} />
     </section>
   );
 };

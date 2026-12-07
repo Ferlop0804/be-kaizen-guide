@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronRight } from "lucide-react";
-import DemoRequestModal from "./DemoRequestModal";
+import WhatsAppButton from "./WhatsAppButton";
 
 const CTA = () => {
-  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
 
   return (
     <>
@@ -27,15 +26,10 @@ const CTA = () => {
               </h2>
               <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">Basado en principios Kaizen, potenciado por inteligencia artificial</p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Button 
-                  type="button"
-                  variant="hero" 
-                  size="xl"
-                  onClick={() => setIsDemoModalOpen(true)}
-                >
-                  Agenda una Demo Gratis
+                <WhatsAppButton variant="hero" size="xl">
+                  Agendá una demo
                   <ChevronRight className="w-5 h-5" />
-                </Button>
+                </WhatsAppButton>
                 <Button 
                   variant="hero-outline" 
                   size="xl"
@@ -48,8 +42,6 @@ const CTA = () => {
           </div>
         </div>
       </section>
-
-      <DemoRequestModal open={isDemoModalOpen} onOpenChange={setIsDemoModalOpen} />
     </>
   );
 };

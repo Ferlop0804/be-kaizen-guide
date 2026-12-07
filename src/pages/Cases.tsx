@@ -3,7 +3,7 @@ import { Building2, Clock, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import DemoRequestModal from "@/components/DemoRequestModal";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const Cases = () => {
   const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
@@ -64,18 +64,14 @@ const Cases = () => {
             <div className="max-w-2xl mx-auto text-center space-y-6">
               <h2 className="text-3xl font-bold font-heading text-foreground">¿Querés ser parte de nuestros casos de éxito?</h2>
               <p className="text-muted-foreground">
-                Agenda una demo para explorar cómo Be Kaizen puede ayudarte a optimizar tus procesos y generar resultados medibles.
+                Agendá una demo para explorar cómo Be Kaizen puede ayudarte a optimizar tus procesos y generar resultados medibles.
               </p>
-              <Button variant="hero" size="lg" onClick={() => setIsDemoModalOpen(true)}>
-                Agenda una Demo
-              </Button>
+              <WhatsAppButton variant="hero" size="lg">Agendá una demo</WhatsAppButton>
             </div>
           </div>
         </section>
       </main>
       <Footer />
-
-      <DemoRequestModal open={isDemoModalOpen} onOpenChange={setIsDemoModalOpen} />
     </div>
   );
 };

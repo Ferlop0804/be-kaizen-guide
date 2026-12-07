@@ -1,4 +1,5 @@
-import { Linkedin, Youtube, Mail } from "lucide-react";
+import { Linkedin, Mail, MessageCircle } from "lucide-react";
+import { WHATSAPP_URL } from "@/lib/whatsapp";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
 const Footer = () => {
@@ -10,7 +11,7 @@ const Footer = () => {
       label: "Análisis de Tiempos",
       href: "#"
     }, {
-      label: "Análisis FMEA",
+      label: "Privacidad e instalación sin fricción",
       href: "#"
     }, {
       label: "Reportes",
@@ -65,7 +66,7 @@ const Footer = () => {
               <Logo size="md" />
             </div>
             <p className="text-muted-foreground mb-6 max-w-sm">
-              Tu copiloto de IA para la mejora continua. Optimiza procesos industriales con análisis de video inteligente.
+              Tu copiloto de IA para la mejora continua. Con licencia, todo se procesa en la PC de la planta y el video nunca sale de tu empresa.
             </p>
             <div className="flex gap-4">
               <a 
@@ -77,16 +78,21 @@ const Footer = () => {
                 <Linkedin className="w-5 h-5" />
               </a>
               
-              <a href="#" className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
-                <Youtube className="w-5 h-5" />
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors">
+                <MessageCircle className="w-5 h-5" />
               </a>
               <a 
-                href="mailto:contacto@bekaizen-ai.com" 
+                href="mailto:fernando.lopez@bekaizen-ai.com" 
+                aria-label="Email"
                 className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
               >
                 <Mail className="w-5 h-5" />
               </a>
             </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+              WhatsApp: <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-primary">+54 9 11 2260-9730</a><br />
+              <a href="mailto:fernando.lopez@bekaizen-ai.com" className="hover:text-primary">fernando.lopez@bekaizen-ai.com</a>
+            </p>
           </div>
 
           {/* Links */}

@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import DemoRequestModal from "@/components/DemoRequestModal";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -23,7 +23,7 @@ const FAQ = () => {
         },
         {
           q: "¿Necesito equipos especiales para usar Be Kaizen?",
-          a: "No. Be Kaizen funciona con video capturado desde smartphones o tablets estándar. No requieres cámaras industriales especiales ni infraestructura compleja para comenzar.",
+          a: "No. Be Kaizen funciona con video capturado con cualquier cámara. No requieres cámaras industriales especiales ni infraestructura compleja para comenzar.",
         },
       ],
     },
@@ -58,7 +58,7 @@ const FAQ = () => {
       questions: [
         {
           q: "¿Cuál es el modelo de precios?",
-          a: "El precio depende del volumen de análisis y las funcionalidades requeridas. Agenda una demo para recibir una propuesta personalizada según las necesidades de tu operación.",
+          a: "El precio depende del volumen de análisis y las funcionalidades requeridas. Agendá una demo para recibir una propuesta personalizada según las necesidades de tu operación.",
         },
         {
           q: "¿Hay un período de prueba?",
@@ -149,23 +149,15 @@ const FAQ = () => {
                 ¿Tenés más preguntas?
               </h2>
               <p className="text-muted-foreground">
-                Agenda una demo y conversemos sobre cómo Be Kaizen 
+                Agendá una demo y conversemos sobre cómo Be Kaizen 
                 puede adaptarse a tus necesidades específicas.
               </p>
-              <Button 
-                variant="hero" 
-                size="lg"
-                onClick={() => setIsDemoModalOpen(true)}
-              >
-                Agenda una Demo
-              </Button>
+              <WhatsAppButton variant="hero" size="lg">Agendá una demo</WhatsAppButton>
             </div>
           </div>
         </section>
       </main>
       <Footer />
-      
-      <DemoRequestModal open={isDemoModalOpen} onOpenChange={setIsDemoModalOpen} />
     </div>
   );
 };
