@@ -3,6 +3,7 @@ import Logo from "./Logo";
 import WhatsAppButton from "./WhatsAppButton";
 import panel from "@/assets/kaizen-lab-panel.png.asset.json";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import { assetUrl } from "@/lib/assets";
 
 const Hero = () => (
   <section className="relative overflow-hidden pt-28 pb-20">
@@ -43,7 +44,7 @@ const Hero = () => (
             preload="metadata"
             className="h-[220px] w-full object-cover sm:h-[280px] md:h-[360px]"
           >
-            <source src={heroVideo.url} type="video/mp4" />
+            <source src={assetUrl(heroVideo)} type="video/mp4" />
           </video>
           <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-background/10 to-background/25" />
 
@@ -117,7 +118,7 @@ const Hero = () => (
           Así se ve <span className="gradient-text">Kaizen Lab</span>
         </figcaption>
         <img
-          src={panel.url}
+          src={assetUrl(panel)}
           alt="Panel de Kaizen Lab con el análisis de un puesto: video, pasos detectados y tiempos por elemento"
           loading="lazy"
           className="w-full rounded-2xl border border-border shadow-glow-sm"

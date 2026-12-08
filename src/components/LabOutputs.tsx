@@ -3,12 +3,13 @@ import tiempos from "@/assets/entregable-tiempos.png.asset.json";
 import swct from "@/assets/entregable-swct.png.asset.json";
 import yamazumi from "@/assets/entregable-yamazumi.png.asset.json";
 import antesDespues from "@/assets/antes-despues.png.asset.json";
+import { assetUrl } from "@/lib/assets";
 
 const outputs = [
-  { img: wis.url, alt: "Ejemplo de Hoja de Instrucciones de Trabajo con foto por paso y puntos clave", title: "Hoja de Instrucciones de Trabajo (WIS)" },
-  { img: tiempos.url, alt: "Ejemplo de estudio de tiempos con TO, FV, TN, suplemento y TE por elemento", title: "Estudio de tiempos (TO, FV, TN, suplemento, TE)" },
-  { img: swct.url, alt: "Ejemplo de Hoja Combinada de Trabajo con tiempos manual, máquina y desplazamiento", title: "Hoja Combinada (SWCT)" },
-  { img: yamazumi.url, alt: "Ejemplo de gráfico Yamazumi con línea de Takt", title: "Yamazumi con línea de Takt" },
+  { img: assetUrl(wis), alt: "Ejemplo de Hoja de Instrucciones de Trabajo con foto por paso y puntos clave", title: "Hoja de Instrucciones de Trabajo (WIS)" },
+  { img: assetUrl(tiempos), alt: "Ejemplo de estudio de tiempos con TO, FV, TN, suplemento y TE por elemento", title: "Estudio de tiempos (TO, FV, TN, suplemento, TE)" },
+  { img: assetUrl(swct), alt: "Ejemplo de Hoja Combinada de Trabajo con tiempos manual, máquina y desplazamiento", title: "Hoja Combinada (SWCT)" },
+  { img: assetUrl(yamazumi), alt: "Ejemplo de gráfico Yamazumi con línea de Takt", title: "Yamazumi con línea de Takt" },
 ];
 
 const LabOutputs = () => (
@@ -36,7 +37,7 @@ const LabOutputs = () => (
             Compará dos estudios del mismo puesto: delta por elemento y variación de ciclo, guardado como evidencia para auditoría.
           </p>
         </div>
-        <img src={antesDespues.url} alt="Comparativo antes y después de un puesto con delta por elemento y variación de ciclo" loading="lazy" className="w-full rounded-xl border border-border" />
+        <img src={assetUrl(antesDespues)} alt="Comparativo antes y después de un puesto con delta por elemento y variación de ciclo" loading="lazy" className="w-full rounded-xl border border-border" />
       </div>
     </div>
   </section>

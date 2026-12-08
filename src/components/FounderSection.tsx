@@ -1,4 +1,5 @@
 import fundador from "@/assets/fundador.jpg.asset.json";
+import { assetUrl } from "@/lib/assets";
 
 const FounderSection = () => (
   <section id="nosotros" className="container mx-auto scroll-mt-20 px-6 py-24">
@@ -9,7 +10,7 @@ const FounderSection = () => (
       </h2>
     </div>
     <div className="mx-auto max-w-xl text-center">
-      <img src={fundador.url} alt="Fernando López, fundador de Be Kaizen" loading="lazy" className="mx-auto aspect-[4/5] w-64 rounded-2xl border border-border object-cover shadow-glow-sm" />
+      <img src={assetUrl(fundador)} alt="Fernando López, fundador de Be Kaizen" loading="lazy" className="mx-auto aspect-[4/5] w-64 rounded-2xl border border-border object-cover shadow-glow-sm" />
       <p className="mt-8 leading-relaxed text-muted-foreground">
         <span className="font-semibold text-foreground">Fernando López</span>, fundador de Be Kaizen. Licenciado en comercio exterior con 25 años de experiencia en manufactura y mejora continua (15 de ellos en Toyota y 10 en Toyota Boshoku, como jefe de control de producción).
       </p>
