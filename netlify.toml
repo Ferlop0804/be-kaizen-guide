@@ -3,7 +3,14 @@
   publish = "dist"
   functions = "netlify/functions"
 
-# SPA redirect — must come after functions
+# Serve CDN media through the site origin to avoid third-party network blocks.
+[[redirects]]
+  from = "/__l5e/assets-v1/*"
+  to = "https://be-kaizen-guide.lovable.app/__l5e/assets-v1/:splat"
+  status = 200
+  force = true
+
+# SPA redirect — must come after functions and media
 [[redirects]]
   from = "/*"
   to = "/index.html"

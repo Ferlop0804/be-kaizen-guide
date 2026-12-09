@@ -2,7 +2,8 @@ import { ChevronRight } from "lucide-react";
 import Logo from "./Logo";
 import WhatsAppButton from "./WhatsAppButton";
 import panel from "@/assets/kaizen-lab-panel.png.asset.json";
-import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import heroVideo from "@/assets/hero-video-optimizado.mp4.asset.json";
+import heroPoster from "@/assets/hero-video-poster.jpg.asset.json";
 import { assetUrl } from "@/lib/assets";
 
 const Hero = () => (
@@ -42,6 +43,7 @@ const Hero = () => (
             muted
             playsInline
             preload="metadata"
+            poster={assetUrl(heroPoster)}
             className="h-[220px] w-full object-cover sm:h-[280px] md:h-[360px]"
           >
             <source src={assetUrl(heroVideo)} type="video/mp4" />
